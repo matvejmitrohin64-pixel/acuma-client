@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата - Acuma Client</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/payment.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="images/logo.png" alt="Acuma Client" class="logo">
+                <span class="brand-text">ACUMA CLIENT</span>
+            </div>
+            <div class="nav-auth">
+                <a href="index.html" class="btn-back">← Назад на главную</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="payment-main">
+        <div class="container">
+            <div class="payment-container">
+                <div class="payment-header">
+                    <h1 class="payment-title">🎄 Оплата подписки</h1>
+                    <p class="payment-subtitle">Выберите удобный способ оплаты</p>
+                </div>
+
+                <div class="payment-content">
+                    <div class="order-summary">
+                        <h2>📋 Детали заказа</h2>
+                        <div class="order-item">
+                            <div class="item-info">
+                                <h3 id="planName">Загрузка...</h3>
+                                <p>Acuma Client - Доступ ко всем функциям</p>
+                            </div>
+                            <div class="item-price">
+                                <span id="planPrice">0₽</span>
+                            </div>
+                        </div>
+                        <div class="order-total">
+                            <div class="total-row">
+                                <span>Итого к оплате:</span>
+                                <span id="totalPrice" class="total-amount">0₽</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <h2>💳 Способы оплаты</h2>
+                        
+                        <div class="payment-method" data-method="sberbank">
+                            <div class="method-header">
+                                <div class="method-logo sberbank">💳</div>
+                                <div class="method-info">
+                                    <h3>Сбербанк Онлайн</h3>
+                                    <p>Оплата через СБП или карту Сбербанка</p>
+                                </div>
+                                <div class="method-select">
+                                    <input type="radio" name="paymentMethod" value="sberbank" id="sberbank">
+                                    <label for="sberbank"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" data-method="tinkoff">
+                            <div class="method-header">
+                                <div class="method-logo tinkoff">🏦</div>
+                                <div class="method-info">
+                                    <h3>Тинькофф Банк</h3>
+                                    <p>Оплата картой Тинькофф или через приложение</p>
+                                </div>
+                                <div class="method-select">
+                                    <input type="radio" name="paymentMethod" value="tinkoff" id="tinkoff">
+                                    <label for="tinkoff"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" data-method="alfabank">
+                            <div class="method-header">
+                                <div class="method-logo alfabank">🅰️</div>
+                                <div class="method-info">
+                                    <h3>Альфа-Банк</h3>
+                                    <p>Оплата через Альфа-Клик или мобильное приложение</p>
+                                </div>
+                                <div class="method-select">
+                                    <input type="radio" name="paymentMethod" value="alfabank" id="alfabank">
+                                    <label for="alfabank"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" data-method="yoomoney">
+                            <div class="method-header">
+                                <div class="method-logo yoomoney">💰</div>
+                                <div class="method-info">
+                                    <h3>ЮMoney (Яндекс.Деньги)</h3>
+                                    <p>Оплата через кошелек ЮMoney или банковской картой</p>
+                                </div>
+                                <div class="method-select">
+                                    <input type="radio" name="paymentMethod" value="yoomoney" id="yoomoney">
+                                    <label for="yoomoney"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" data-method="qiwi">
+                            <div class="method-header">
+                                <div class="method-logo qiwi">🥝</div>
+                                <div class="method-info">
+                                    <h3>QIWI Кошелек</h3>
+                                    <p>Оплата через QIWI кошелек или терминал</p>
+                                </div>
+                                <div class="method-select">
+                                    <input type="radio" name="paymentMethod" value="qiwi" id="qiwi">
+                                    <label for="qiwi"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" data-method="card">
+                            <div class="method-header">
+                                <div class="method-logo card">💳</div>
+                                <div class="method-info">
+                                    <h3>Банковская карта</h3>
+                                    <p>Visa, MasterCard, МИР</p>
+                                </div>
+                                <div class="method-select">
+                                    <input type="radio" name="paymentMethod" value="card" id="card">
+                                    <label for="card"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-form">
+                        <div class="security-info">
+                            <div class="security-item">
+                                <span class="security-icon">🔒</span>
+                                <span>Безопасная оплата SSL</span>
+                            </div>
+                            <div class="security-item">
+                                <span class="security-icon">⚡</span>
+                                <span>Мгновенная активация</span>
+                            </div>
+                            <div class="security-item">
+                                <span class="security-icon">💰</span>
+                                <span>Возврат в течение 24 часов</span>
+                            </div>
+                        </div>
+
+                        <div class="recipient-info">
+                            <h3>💳 Реквизиты получателя</h3>
+                            <div class="recipient-details">
+                                <p><strong>Номер карты:</strong> 2202 2062 1478 5987</p>
+                                <p><strong>Банк:</strong> Сбербанк России</p>
+                                <p><strong>Получатель:</strong> Acuma Client Development</p>
+                            </div>
+                        </div>
+
+                        <button class="btn-pay" onclick="processPayment()">
+                            🎄 Оплатить <span id="payButtonPrice">0₽</span>
+                        </button>
+
+                        <div class="payment-note">
+                            <p>После оплаты доступ к клиенту будет активирован автоматически в течение 5 минут.</p>
+                            <p>При возникновении проблем обращайтесь в поддержку: support@acumaclient.ru</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно подтверждения оплаты -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-modal">
+            <div class="payment-status">
+                <div class="status-icon" id="statusIcon">⏳</div>
+                <h2 id="statusTitle">Обработка платежа...</h2>
+                <p id="statusMessage">Пожалуйста, подождите. Мы обрабатываем ваш платеж.</p>
+                
+                <div class="payment-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="step active" id="step1">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Проверка данных</span>
+                        </div>
+                        <div class="step" id="step2">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Обработка платежа</span>
+                        </div>
+                        <div class="step" id="step3">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Активация доступа</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-actions" id="paymentActions" style="display: none;">
+                    <button class="btn-primary" onclick="goToDownload()">Скачать клиент</button>
+                    <button class="btn-secondary" onclick="goToHome()">На главную</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

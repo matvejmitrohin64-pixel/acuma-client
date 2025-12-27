@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acuma Client - Лучший чит для Minecraft</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="images/logo.png" alt="Acuma Client" class="logo">
+                <span class="brand-text">ACUMA CLIENT</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Главная</a></li>
+                <li><a href="#features" class="nav-link">Функции</a></li>
+                <li><a href="#pricing" class="nav-link">Цены</a></li>
+                <li><a href="#download" class="nav-link">Скачать</a></li>
+                <li><a href="profile.html" class="nav-link profile-nav" style="display: none;">👤 Профиль</a></li>
+            </ul>
+            <div class="nav-auth">
+                <button class="btn-login" onclick="openModal('loginModal')">Войти</button>
+                <button class="btn-register" onclick="openModal('registerModal')">Регистрация</button>
+                <button class="btn-admin-test" onclick="testAdminLogin()" style="display: none;">Тест Админ</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">ACUMA CLIENT</span>
+                        <span class="subtitle">Новогодняя магия в Minecraft</span>
+                    </h1>
+                    <p class="hero-description">
+                        Самый мощный чит-клиент для серверов FunTime и SpookyTime. 
+                        Получите преимущество с нашими уникальными функциями и новогодними эффектами!
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToSection('#pricing')">
+                            🎄 Купить сейчас
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToSection('#features')">
+                            ⭐ Узнать больше
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="minecraft-scene">
+                        <div class="christmas-forest">
+                            <div class="minecraft-tree tree-1">
+                                <div class="tree-star">⭐</div>
+                                <div class="tree-layer"></div>
+                                <div class="tree-layer"></div>
+                                <div class="tree-trunk"></div>
+                            </div>
+                            <div class="minecraft-tree tree-2">
+                                <div class="tree-star">⭐</div>
+                                <div class="tree-layer"></div>
+                                <div class="tree-layer"></div>
+                                <div class="tree-layer"></div>
+                                <div class="tree-trunk"></div>
+                            </div>
+                            <div class="minecraft-tree tree-3">
+                                <div class="tree-star">⭐</div>
+                                <div class="tree-layer"></div>
+                                <div class="tree-layer"></div>
+                                <div class="tree-trunk"></div>
+                            </div>
+                        </div>
+                        <div class="tree-features">
+                            <div class="feature-badge">🎯 Лучшая киллаура</div>
+                            <div class="feature-badge">⚡ Обширный функционал</div>
+                            <div class="feature-badge">🔄 Частые обновления</div>
+                            <div class="feature-badge">💬 Добрая поддержка</div>
+                            <div class="feature-badge">✨ Лучшие визуалы</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">⚡ Возможности клиента</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Лучшая киллаура среди читов</h3>
+                        <p>Самая точная и быстрая система автоматической атаки с настраиваемыми параметрами и обходом античитов</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Обширный функционал</h3>
+                        <p>Более 50+ модулей включая ESP, Fly, Speed, X-Ray, AutoTotem и многие другие для полного контроля игры</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Частые обновления</h3>
+                        <p>Еженедельные обновления с новыми функциями, исправлениями багов и адаптацией под новые версии серверов</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Добрая поддержка</h3>
+                        <p>Дружелюбная команда поддержки 24/7, готовая помочь с настройкой и решением любых вопросов</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3>Лучшие визуалы</h3>
+                        <p>Красивый и интуитивный интерфейс с настраиваемыми темами, анимациями и визуальными эффектами</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Обход античитов</h3>
+                        <p>Продвинутые алгоритмы обхода популярных античит-систем на серверах FunTime и SpookyTime</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <h2 class="section-title">🎄 Тарифные планы</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Месяц</h3>
+                            <div class="price">110₽</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>✅ Все функции</li>
+                            <li>✅ Поддержка FunTime</li>
+                            <li>✅ Поддержка SpookyTime</li>
+                            <li>✅ Обновления</li>
+                        </ul>
+                        <button class="btn-pricing" onclick="selectPlan('month', 110)">Выбрать</button>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">Популярный</div>
+                        <div class="pricing-header">
+                            <h3>3 месяца</h3>
+                            <div class="price">240₽</div>
+                            <div class="price-old">330₽</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>✅ Все функции</li>
+                            <li>✅ Поддержка FunTime</li>
+                            <li>✅ Поддержка SpookyTime</li>
+                            <li>✅ Обновления</li>
+                            <li>🎁 Скидка 27%</li>
+                        </ul>
+                        <button class="btn-pricing" onclick="selectPlan('3months', 240)">Выбрать</button>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Полгода</h3>
+                            <div class="price">360₽</div>
+                            <div class="price-old">660₽</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>✅ Все функции</li>
+                            <li>✅ Поддержка FunTime</li>
+                            <li>✅ Поддержка SpookyTime</li>
+                            <li>✅ Обновления</li>
+                            <li>🎁 Скидка 45%</li>
+                        </ul>
+                        <button class="btn-pricing" onclick="selectPlan('6months', 360)">Выбрать</button>
+                    </div>
+                    <div class="pricing-card premium">
+                        <div class="pricing-badge">Лучшее предложение</div>
+                        <div class="pricing-header">
+                            <h3>Навсегда</h3>
+                            <div class="price">420₽</div>
+                            <div class="price-old">1320₽</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>✅ Все функции</li>
+                            <li>✅ Поддержка FunTime</li>
+                            <li>✅ Поддержка SpookyTime</li>
+                            <li>✅ Пожизненные обновления</li>
+                            <li>🎁 Скидка 68%</li>
+                            <li>👑 VIP статус</li>
+                        </ul>
+                        <button class="btn-pricing" onclick="selectPlan('lifetime', 420)">Выбрать</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="download">
+            <div class="container">
+                <h2 class="section-title">📥 Скачать клиент</h2>
+                <div class="download-content">
+                    <div class="download-info">
+                        <h3>Системные требования:</h3>
+                        <ul>
+                            <li>Minecraft 1.8.9 - 1.20.4</li>
+                            <li>Java 8 или выше</li>
+                            <li>Windows 7/8/10/11</li>
+                            <li>2GB RAM</li>
+                        </ul>
+                    </div>
+                    <div class="download-button">
+                        <button class="btn-download" onclick="downloadClient()">
+                            🎄 Скачать Acuma Client
+                        </button>
+                        <p class="download-note">Требуется активная подписка</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальные окна -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <input type="text" placeholder="Логин" required>
+                <input type="password" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <input type="text" placeholder="Логин" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Пароль" required>
+                <input type="password" placeholder="Подтвердите пароль" required>
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAABkMYinukE_rfkH"></div>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

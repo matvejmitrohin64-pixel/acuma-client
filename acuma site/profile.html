@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Acuma Client</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="images/logo.png" alt="Acuma Client" class="logo">
+                <span class="brand-text">ACUMA CLIENT</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="index.html#features" class="nav-link">Функции</a></li>
+                <li><a href="index.html#pricing" class="nav-link">Цены</a></li>
+                <li><a href="index.html#download" class="nav-link">Скачать</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="index.html" class="btn-back">← Назад</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-main">
+        <div class="container">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle">
+                            <span id="avatarInitials">AC</span>
+                        </div>
+                        <div class="avatar-glow"></div>
+                    </div>
+                    <div class="profile-title">
+                        <h1 id="profilePageUsername">Загрузка...</h1>
+                        <p class="profile-role" id="profilePageRole">Пользователь</p>
+                        <div class="profile-status" id="profilePageStatus">
+                            <span class="status-indicator"></span>
+                            <span class="status-text">Статус загружается...</span>
+                        </div>
+                        <button onclick="debugStatus()" style="margin-top: 10px; padding: 5px 10px; background: #ff9800; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 12px;">
+                            🔧 Отладка статуса
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-sidebar">
+                        <div class="profile-info-card">
+                            <h3>📋 Информация о профиле</h3>
+                            <div class="info-item">
+                                <span class="info-label">Имя пользователя:</span>
+                                <span class="info-value" id="sidebarUsername">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">HWID:</span>
+                                <span class="info-value hwid-text" id="sidebarHwid">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Подписка до:</span>
+                                <span class="info-value" id="sidebarSubscription">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Дата регистрации:</span>
+                                <span class="info-value" id="sidebarRegistration">-</span>
+                            </div>
+                        </div>
+
+                        <div class="subscription-card" id="subscriptionCard">
+                            <h3>💎 Подписка</h3>
+                            <div class="subscription-info">
+                                <div class="subscription-type" id="subscriptionType">Нет подписки</div>
+                                <div class="subscription-expires" id="subscriptionExpires">-</div>
+                                <div class="subscription-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="subscriptionProgress"></div>
+                                    </div>
+                                    <span class="progress-text" id="progressText">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-main-content">
+                        <div class="content-tabs">
+                            <button class="tab-button active" onclick="switchTab('settings')">⚙️ Настройки</button>
+                            <button class="tab-button" onclick="switchTab('security')">🔒 Безопасность</button>
+                            <button class="tab-button admin-tab" id="adminTab" onclick="switchTab('admin')" style="display: none;">👑 Администрирование</button>
+                        </div>
+
+                        <!-- Вкладка настроек -->
+                        <div class="tab-content active" id="settingsTab">
+                            <div class="settings-section">
+                                <h3>👤 Основные настройки</h3>
+                                <div class="setting-group">
+                                    <label>Отображаемое имя:</label>
+                                    <input type="text" id="displayName" placeholder="Введите отображаемое имя">
+                                    <button class="btn-save" onclick="saveDisplayName()">Сохранить</button>
+                                </div>
+                                <div class="setting-group">
+                                    <label>Email для уведомлений:</label>
+                                    <input type="email" id="notificationEmail" placeholder="email@example.com">
+                                    <button class="btn-save" onclick="saveEmail()">Сохранить</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>🎮 Настройки клиента</h3>
+                                <div class="setting-group">
+                                    <label>Автообновления:</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="autoUpdates" checked>
+                                        <span class="toggle-slider"></span>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>Уведомления:</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="notifications" checked>
+                                        <span class="toggle-slider"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка безопасности -->
+                        <div class="tab-content" id="securityTab">
+                            <div class="security-section">
+                                <h3>🔐 Смена пароля</h3>
+                                <form id="changePasswordForm" class="password-form">
+                                    <div class="form-group">
+                                        <label>Текущий пароль:</label>
+                                        <input type="password" id="currentPassword" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Новый пароль:</label>
+                                        <input type="password" id="newPassword" required>
+                                        <div class="password-strength" id="passwordStrength"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Подтвердите новый пароль:</label>
+                                        <input type="password" id="confirmPassword" required>
+                                    </div>
+                                    <button type="submit" class="btn-primary">Изменить пароль</button>
+                                </form>
+                            </div>
+
+                            <div class="security-section">
+                                <h3>🛡️ Безопасность аккаунта</h3>
+                                <div class="security-info">
+                                    <div class="security-item">
+                                        <div class="security-icon">🔒</div>
+                                        <div class="security-text">
+                                            <h4>Двухфакторная аутентификация</h4>
+                                            <p>Скоро будет доступна</p>
+                                        </div>
+                                        <button class="btn-secondary" disabled>Настроить</button>
+                                    </div>
+                                    <div class="security-item">
+                                        <div class="security-icon">📱</div>
+                                        <div class="security-text">
+                                            <h4>Привязка устройства</h4>
+                                            <p>HWID: <span id="securityHwid">-</span></p>
+                                        </div>
+                                        <button class="btn-secondary" onclick="regenerateHwid()">Обновить HWID</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка администрирования -->
+                        <div class="tab-content" id="adminTabContent">
+                            <div class="admin-section">
+                                <h3>👑 Управление пользователями</h3>
+                                <div class="admin-search">
+                                    <input type="text" id="adminUserSearch" placeholder="Поиск пользователей...">
+                                    <button class="btn-search" onclick="searchUsers()">🔍</button>
+                                </div>
+                                <div class="users-list" id="adminUsersList">
+                                    <!-- Список пользователей будет загружен через JS -->
+                                </div>
+                            </div>
+
+                            <div class="admin-section">
+                                <h3>⚡ Быстрые действия</h3>
+                                <div class="quick-actions">
+                                    <div class="action-card">
+                                        <h4>Выдать подписку</h4>
+                                        <div class="action-form">
+                                            <input type="text" id="quickUsername" placeholder="Логин пользователя">
+                                            <select id="quickSubscriptionType">
+                                                <option value="">Выберите подписку</option>
+                                                <option value="month">Месяц</option>
+                                                <option value="3months">3 месяца</option>
+                                                <option value="6months">Полгода</option>
+                                                <option value="lifetime">Навсегда</option>
+                                            </select>
+                                            <button class="btn-admin" onclick="quickGiveSubscription()">Выдать</button>
+                                        </div>
+                                    </div>
+                                    <div class="action-card">
+                                        <h4>Забрать подписку</h4>
+                                        <div class="action-form">
+                                            <input type="text" id="removeUsername" placeholder="Логин пользователя">
+                                            <button class="btn-admin-danger" onclick="quickRemoveSubscription()">Забрать</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="admin-section">
+                                <h3>📊 Статистика</h3>
+                                <div class="admin-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number" id="totalUsersCount">0</div>
+                                        <div class="stat-label">Всего пользователей</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" id="activeSubscriptionsCount">0</div>
+                                        <div class="stat-label">Активные подписки</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" id="totalRevenueCount">0₽</div>
+                                        <div class="stat-label">Общий доход</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

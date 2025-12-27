@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  acuma-client:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    networks:
+      - acuma-network
+
+networks:
+  acuma-network:
+    driver: bridge
+
+volumes:
+  data:
